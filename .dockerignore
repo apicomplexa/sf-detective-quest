@@ -1,0 +1,8 @@
+**
+!quest.py
+!config/
+!config/*.toml
+!web/
+!web/**
+!deploy/
+!deploy/Dockerfile

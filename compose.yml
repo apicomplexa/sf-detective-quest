@@ -1,0 +1,30 @@
+name: detective-quest-test
+services:
+  quest:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    volumes:
+      - game-data:/data
+    networks:
+      - proxy
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: proxy
+      traefik.http.routers.detective-quest-test.rule: Host(`${QUEST_DOMAIN:?set QUEST_DOMAIN from config/site.toml}`)
+      traefik.http.routers.detective-quest-test.entrypoints: websecure
+      traefik.http.routers.detective-quest-test.tls: "true"
+      traefik.http.routers.detective-quest-test.middlewares: secure-headers@file
+      traefik.http.services.detective-quest-test.loadbalancer.server.port: "8000"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).close()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  game-data:
+networks:
+  proxy:
+    external: true
+    name: proxy
