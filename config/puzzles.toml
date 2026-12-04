@@ -1,0 +1,15 @@
+[[puzzles]]
+id = "demo-paper"
+prompt = "Назовите материал, на котором можно писать гусиным пером."
+hint = "Введите одно слово с большой буквы."
+answers = ["Бумага", "Пергамент"]
+correct = "reading_room"
+incorrect = "clock"
+
+[[puzzles]]
+id = "demo-door"
+prompt = "Что вставляют в замочную скважину, чтобы открыть дверь?"
+hint = "Введите одно слово с большой буквы."
+answers = ["Ключ"]
+correct = "door"
+incorrect = "ticket"

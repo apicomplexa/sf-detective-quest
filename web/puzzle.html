@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3efe6">
+  <title>Материал дела · Загадка</title>
+  <link rel="stylesheet" href="/static/board.css">
+  <link rel="stylesheet" href="/static/puzzle.css">
+</head>
+<body class="puzzle-page">
+  <header class="topbar">
+    <a class="wordmark" href="/"><span class="seal">Д</span><span>АРХИВ <b>РАССЛЕДОВАНИЙ</b></span></a>
+    <span class="team-label">МАТЕРИАЛ ДЕЛА</span>
+    <a class="quiet-button back-link" href="/">На командную доску ↗</a>
+  </header>
+  <main class="puzzle-main">
+    <div class="puzzle-meta"><span class="eyebrow">РАБОЧИЙ МАТЕРИАЛ · НЕ ТЕРЯЙТЕ ССЫЛКУ</span><span id="puzzle-id" class="puzzle-id"></span></div>
+    <section class="puzzle-card" aria-labelledby="puzzle-title">
+      <div class="puzzle-copy"><span class="card-kicker">ЗАДАЧА КОМАНДЕ</span><h1 id="puzzle-title">Загрузка загадки…</h1><p id="puzzle-hint" class="puzzle-hint"></p><div id="load-error" class="load-error" hidden role="alert"><span id="load-error-text"></span> <button id="retry-load" type="button">Загрузить ещё раз</button></div></div>
+      <figure id="image-wrap" class="puzzle-image" hidden><button type="button" class="image-zoom" id="image-zoom" aria-label="Открыть изображение в полном размере">УВЕЛИЧИТЬ ↗</button><img id="puzzle-image" alt="Иллюстрация к загадке"><figcaption>Нажмите на изображение, чтобы рассмотреть его в полном размере</figcaption></figure>
+      <div id="accepted" class="accepted" hidden role="status"><span class="accepted-mark">✓</span><div><strong>Ответ принят</strong><p>Материал сохранён для команды. Продолжайте расследование по другим QR-кодам.</p></div></div>
+      <form id="answer-form" class="answer-form" hidden>
+        <label for="team-code">Код команды</label><input id="team-code" name="team" required autocomplete="off" placeholder="Код от ведущего">
+        <label for="answer">Ваш ответ</label><input id="answer" name="answer" required autocomplete="off" placeholder="Введите ответ">
+        <p id="submit-error" class="form-error" role="alert"></p><button class="primary-button submit-answer" type="submit"><span>Передать ответ</span><span aria-hidden="true">↗</span></button>
+      </form>
+    </section>
+    <p class="puzzle-footnote">После принятия ответа форма закроется. Повторный визит по этой ссылке покажет подтверждение.</p>
+  </main>
+  <dialog id="image-dialog" class="image-dialog"><button id="close-image" type="button" aria-label="Закрыть">Закрыть ×</button><img id="large-image" alt=""></dialog>
+  <script src="/static/puzzle.js" defer></script>
+</body>
+</html>
